@@ -1,0 +1,37 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	files
+#open	2026-11-28-20-28-32
+#fields	ts	fuid	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	source	depth	analyzers	mime_type	filename	duration	local_orig	is_orig	seen_bytes	total_bytes	missing_bytes	overflow_bytes	timedout	parent_fuid	md5	sha1	sha256	extracted	extracted_cutoff	extracted_size
+#types	time	string	string	addr	port	addr	port	string	count	set[string]	string	string	interval	bool	bool	count	count	count	count	bool	string	string	string	string	string	bool	count
+1795025447.005724	FFqsg94D1Uf2shRF56	CKWOpO3eIns3fepuLf	172.19.0.3	47158	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	1396	1396	0	0	F	-	-	-	-	-	-	-
+1795025447.335958	FbFJfL7s8qriE1KZd	CrugLi2cc7qUcp7yL7	172.19.0.3	47166	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025456.439387	FzjGdw39Yow2m6FpA8	C7sJ9b1YQcFdrAuYbe	172.19.0.3	36882	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	762	762	0	0	F	-	-	-	-	-	-	-
+1795025456.762683	FBOjkeAFilgDhJGF5	CYxYP61WB8gfFlEcZ9	172.19.0.3	36890	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025457.103189	FSCj0e4UbULjWDHkAl	CQItS138HkdlHNNWm4	172.19.0.3	36896	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	1648	1648	0	0	F	-	-	-	-	-	-	-
+1795025457.285022	Fj1IHPNbCrObsAFTl	Cgr5Mf2IWeMXQTH6zc	172.19.0.3	36908	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	1290	1290	0	0	F	-	-	-	-	-	-	-
+1795025457.426756	FostIv26p0U0fHvkxh	Cdq0lS2oOGcgEx9Pj2	172.19.0.3	36914	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025457.607477	FksJMimog7C8mSwQf	CeeQ1Z3AbbaqMhhj5d	172.19.0.3	36916	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025462.049000	FKkN8j4FtwXmkFNw94	CddI5S3cebM2yEhU57	172.19.0.3	36924	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	1581	1581	0	0	F	-	-	-	-	-	-	-
+1795025462.089405	FkODdU2rN7exN0uuy8	CLbQsp1YmaCN02Apng	172.19.0.3	36936	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	651	651	0	0	F	-	-	-	-	-	-	-
+1795025462.093003	FtgD0RqioLMRClYA3	CzcyS91bKlgWuCbvdk	172.19.0.3	36950	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	1395	1395	0	0	F	-	-	-	-	-	-	-
+1795025462.380351	FnBJ3o3wofXtTShnHf	C2mb5j2ou6GUCEUvog	172.19.0.3	36966	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025462.410280	FBP5f82Y9RbQ3U6fF5	CcOf5gxgugzv9V8Xj	172.19.0.3	36974	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025462.422204	F5r0qY3R9RRA0NJopg	CJ0q413oV7YOfZhf9f	172.19.0.3	36976	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025466.725903	FXquwj2PRkzmvpmuJc	CkndiY2czJc91XVsub	172.19.0.3	55016	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	1424	1424	0	0	F	-	-	-	-	-	-	-
+1795025466.734592	F2dez83sYri7an1KO4	Cc0QXr1UigSfz4WV4f	172.19.0.3	55028	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	642	642	0	0	F	-	-	-	-	-	-	-
+1795025466.782684	FI4tT73YrnXffblJr5	CRzgbjgJEFyrLmZB7	172.19.0.3	55030	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	1817	1817	0	0	F	-	-	-	-	-	-	-
+1795025467.040216	F0XjH81K1TnrLFuyg	CQ4VBH2MBJj2Jgo1q6	172.19.0.3	55040	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025467.049920	Fa29Ri285kfcnfdzy4	CGIN4p4HY4GZH5jpCf	172.19.0.3	55048	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025467.110170	F9nw534EJYggVALXn	Cjx1msXoAE2qJbmsk	172.19.0.3	55050	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025471.668054	FNxn4N1PCnXlajKpe5	Cx4QRP3aorUrueBhpd	172.19.0.3	55056	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	2280	2280	0	0	F	-	-	-	-	-	-	-
+1795025471.677075	FznwvH3pMahudAA3K9	Cq6fRP2UK3ubf1vVwj	172.19.0.3	55068	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	2870	2870	0	0	F	-	-	-	-	-	-	-
+1795025471.682006	FeGKhsgyHBKWYeKo7	CqSuE81jw1GG1qRQK9	172.19.0.3	55074	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	1055	1055	0	0	F	-	-	-	-	-	-	-
+1795025471.687820	FfUhk718h8x0Tj2qUl	C31oH71fW5jqMrFAhi	172.19.0.3	55084	172.19.0.2	5000	HTTP	0	(empty)	text/html	-	0.000000	T	F	1147	1147	0	0	F	-	-	-	-	-	-	-
+1795025471.981363	FB8Ukn2xSv0k45suC	C9QQyHWCrlj1QJaQi	172.19.0.3	55088	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025472.013699	FkICs24A3tHr5abps	CNLmNk2zBGnGFVvVn2	172.19.0.3	55092	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025472.019755	FNwASf2uU2oSM3Gld3	CzSyFz15BgzkfvjL8j	172.19.0.3	55098	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+1795025472.032257	FsrN0z4YmeXJcTQ3P3	CT5wbe4NIQu5rxnWCi	172.19.0.3	55102	172.19.0.2	5000	HTTP	0	(empty)	text/plain	style.css	0.000000	T	F	987	987	0	0	F	-	-	-	-	-	-	-
+#close	2026-11-28-20-28-32

@@ -1,0 +1,10 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	weird
+#open	2026-11-30-01-15-34
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	name	addl	notice	peer	source
+#types	time	string	addr	port	addr	port	string	string	bool	string	string
+1795025676.312162	CORiKE4UpQufzrYDL4	192.207.105.196	61234	172.19.0.3	443	active_connection_reuse	-	F	zeek	TCP
+#close	2026-11-30-01-15-34
