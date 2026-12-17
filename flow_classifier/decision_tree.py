@@ -1,17 +1,9 @@
-import pandas as pd
-import numpy as np
-import glob
-import os
-from sklearn.tree import DecisionTreeClassifier, export_text, plot_tree
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report, roc_auc_score
-import matplotlib.pyplot as plt
 
-# ---------- 1. Load and label ----------
 BOT_DIR = "deepseek/tls/*.csv"
 NORMAL_DIR = "normal/tls/*.csv"
 target = "Deepseek(TLS)"
 
+from pathlib import Path
 import pandas as pd
 import numpy as np
 import glob
@@ -20,13 +12,14 @@ from sklearn.tree import DecisionTreeClassifier, export_text, plot_tree
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, roc_auc_score
 import matplotlib.pyplot as plt
-
+import sys
 # ---------- 0. Configure paths ----------
-BOT_DIR    = "deepseek/tls/"      # folder containing bot CSVs
-NORMAL_DIR = "normal/tls/"    # folder containing normal CSVs
+BOT_DIR    = f"{sys.argv[1]}/{sys.argv[2]}/"      # folder containing bot CSVs
+NORMAL_DIR = f"normal/{sys.argv[2]}/"    # folder containing normal CSVs
 BOT_GLOB    = "*.csv"
 NORMAL_GLOB = "*.csv"
-target = "deepseek(tls)"
+target = f"{sys.argv[1]}({sys.argv[2]})"
+Path(f"dt/{target}").mkdir(parents=True, exist_ok=True)
 def load_folder(folder, pattern, label):
     """Load every CSV in folder matching pattern, tag label + source_file."""
     files = sorted(glob.glob(os.path.join(folder, pattern)))
@@ -70,8 +63,8 @@ X = df.drop(columns=["label", "source_file"]).select_dtypes(include=[np.number])
 y = df["label"].astype(int)
 X = X.loc[:, X.nunique() > 1]
 
-print(f"\nMerged: {X.shape[0]} rows, {X.shape[1]} features, "
-      f"bot={y.sum()}, normal={(1-y).sum()}, files={source.nunique()}")
+print(f"\nMerged: {X.shape[0]} rows, {X.shape[1]} features, "f"bot={y.sum()}, normal={(1-y).sum()}, files={source.nunique()}")
+
 
 # ---------- 3. Train / test split ----------
 # Random split (simple). See note below on group-aware split.
@@ -92,6 +85,8 @@ dt.fit(X_train, y_train)
 # ---------- 5. Evaluate ----------
 y_pred = dt.predict(X_test)
 y_prob = dt.predict_proba(X_test)[:, 1]
+with open(f"dt/{target}/accuracy.txt", "w", encoding="utf-8") as file:
+    file.write(classification_report(y_test, y_pred, digits=4))
 print(classification_report(y_test, y_pred, digits=4))
 print(f"ROC-AUC: {roc_auc_score(y_test, y_prob):.4f}")
 print(f"Tree depth: {dt.get_depth()}, leaves: {dt.get_n_leaves()}")
@@ -105,7 +100,7 @@ importances["cum_importance"] = importances["importance"].cumsum()
 
 print("\nTop 20 features:")
 print(importances.head(20).to_string(index=False))
-importances.to_csv(f"dt_feature_importance_{target}.csv", index=False)
+importances.to_csv(f"dt/{target}/dt_feature_importance_{target}.csv", index=False)
 
 n_95 = (importances["cum_importance"] < 0.95).sum() + 1
 top_features = importances.head(n_95)["feature"].tolist()
@@ -118,7 +113,7 @@ plt.barh(importances.head(20)["feature"][::-1],
 plt.xlabel("Gini importance")
 plt.title("Top 20 Decision Tree features (multi-file)")
 plt.tight_layout()
-plt.savefig(f"dt_importance_{target}.png", dpi=150)
+plt.savefig(f"dt/{target}/dt_importance_{target}.png", dpi=150)
 
 # ---------- 8. Tree rules ----------
 print("\nTop of the decision tree:")
@@ -127,4 +122,4 @@ print(export_text(dt, feature_names=list(X.columns), max_depth=3))
 plt.figure(figsize=(20, 10))
 plot_tree(dt, feature_names=list(X.columns), class_names=["normal", "bot"],
           filled=True, rounded=True, fontsize=8, max_depth=4)
-plt.savefig(f"dt_tree_{target}.png", dpi=150, bbox_inches="tight")
+plt.savefig(f"dt/{target}/dt_tree_{target}.png", dpi=150, bbox_inches="tight")
