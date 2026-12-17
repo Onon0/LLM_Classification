@@ -10,16 +10,20 @@ import glob
 import os
 from sklearn.tree import DecisionTreeClassifier, export_text, plot_tree
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report, roc_auc_score
+from sklearn.metrics import classification_report, roc_auc_score, confusion_matrix, ConfusionMatrixDisplay
 import matplotlib.pyplot as plt
 import sys
+if len(sys.argv) < 3:
+    print("Usage:python decision_tree.py LLM http/tls")
+    sys.exit()
 # ---------- 0. Configure paths ----------
 BOT_DIR    = f"{sys.argv[1]}/{sys.argv[2]}/"      # folder containing bot CSVs
 NORMAL_DIR = f"normal/{sys.argv[2]}/"    # folder containing normal CSVs
 BOT_GLOB    = "*.csv"
 NORMAL_GLOB = "*.csv"
 target = f"{sys.argv[1]}({sys.argv[2]})"
-Path(f"dt/{target}").mkdir(parents=True, exist_ok=True)
+folder_name = "decision_tree"
+Path(f"{folder_name}/{target}").mkdir(parents=True, exist_ok=True)
 def load_folder(folder, pattern, label):
     """Load every CSV in folder matching pattern, tag label + source_file."""
     files = sorted(glob.glob(os.path.join(folder, pattern)))
@@ -85,12 +89,27 @@ dt.fit(X_train, y_train)
 # ---------- 5. Evaluate ----------
 y_pred = dt.predict(X_test)
 y_prob = dt.predict_proba(X_test)[:, 1]
-with open(f"dt/{target}/accuracy.txt", "w", encoding="utf-8") as file:
+with open(f"{folder_name}/{target}/accuracy.txt", "w", encoding="utf-8") as file:
     file.write(classification_report(y_test, y_pred, digits=4))
 print(classification_report(y_test, y_pred, digits=4))
 print(f"ROC-AUC: {roc_auc_score(y_test, y_prob):.4f}")
 print(f"Tree depth: {dt.get_depth()}, leaves: {dt.get_n_leaves()}")
+# ---------- 5b. Confusion matrix ----------
+cm = confusion_matrix(y_test, y_pred)
+cm_df = pd.DataFrame(
+    cm,
+    index=["actual_normal", "actual_bot"],
+    columns=["pred_normal", "pred_bot"],
+)
+print("\nConfusion matrix:")
 
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=["normal", "bot"])
+fig, ax = plt.subplots(figsize=(6, 5))
+disp.plot(ax=ax, cmap="Blues", values_format="d", colorbar=False)
+ax.set_title(f"Confusion matrix — {target}")
+plt.tight_layout()
+plt.savefig(f"{folder_name}/{target}/rf_confusion_matrix_{target}.png", dpi=150)
+plt.close(fig)
 # ---------- 6. Feature importance ----------
 importances = pd.DataFrame({
     "feature": X.columns,
@@ -100,7 +119,7 @@ importances["cum_importance"] = importances["importance"].cumsum()
 
 print("\nTop 20 features:")
 print(importances.head(20).to_string(index=False))
-importances.to_csv(f"dt/{target}/dt_feature_importance_{target}.csv", index=False)
+importances.to_csv(f"{folder_name}/{target}/dt_feature_importance_{target}.csv", index=False)
 
 n_95 = (importances["cum_importance"] < 0.95).sum() + 1
 top_features = importances.head(n_95)["feature"].tolist()
@@ -113,7 +132,7 @@ plt.barh(importances.head(20)["feature"][::-1],
 plt.xlabel("Gini importance")
 plt.title("Top 20 Decision Tree features (multi-file)")
 plt.tight_layout()
-plt.savefig(f"dt/{target}/dt_importance_{target}.png", dpi=150)
+plt.savefig(f"{folder_name}/{target}/dt_importance_{target}.png", dpi=150)
 
 # ---------- 8. Tree rules ----------
 print("\nTop of the decision tree:")
@@ -122,4 +141,4 @@ print(export_text(dt, feature_names=list(X.columns), max_depth=3))
 plt.figure(figsize=(20, 10))
 plot_tree(dt, feature_names=list(X.columns), class_names=["normal", "bot"],
           filled=True, rounded=True, fontsize=8, max_depth=4)
-plt.savefig(f"dt/{target}/dt_tree_{target}.png", dpi=150, bbox_inches="tight")
+plt.savefig(f"{folder_name}/{target}/dt_tree_{target}.png", dpi=150, bbox_inches="tight")
