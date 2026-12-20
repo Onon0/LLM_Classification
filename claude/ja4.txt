@@ -1,2 +1,3 @@
-      2 t13d091100_f91f431d341e_f50d94e863eb
-     15 t13d091100_f91f431d341e_f50d94e863eb
+
+=== Top JA4 fingerprints (1 unique) ===
+    19  t13d091100_f91f431d341e_f50d94e863eb
